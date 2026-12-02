@@ -11,7 +11,7 @@
 # VERSION is the exact Debian package version from
 # packagecloud.io/timescale/timescaledb (trixie); the image tag is the part
 # before `~` (docker-bake.hcl, build.yaml).
-ARG BASE=ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:452a15584e2aa1ce658c4ae8538b5dc157eb031d41b82fd19882e0c03bcec01d
+ARG BASE=ghcr.io/cloudnative-pg/postgresql:19.0-minimal-trixie@sha256:e2c68e4775e1972c499bfc4facb44dc9aa4c27da08cac638f47076d81d05be76
 FROM ${BASE} AS builder
 
 ARG PG_MAJOR=18
