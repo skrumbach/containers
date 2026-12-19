@@ -8,7 +8,7 @@
 # upstream commit, a patch or constraints.txt changes. A base-image refresh
 # rebuilds the same tag; home-ops pins the digest, so Renovate there picks the
 # rebuild up as a digest update.
-FROM python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be570439e3b39 AS build
+FROM python:3.11-slim-bookworm@sha256:e71b1f7571b52420579dcbbc36b618151cb8658e6ad85a479ee247d1a784969f AS build
 
 # Upstream main as of 2025-12-22 (the merge of BerriAI/litellm-pgvector#2,
 # which also carries the #7 file_counts fix). A git ADD pinned to a full commit
@@ -53,7 +53,7 @@ RUN python -m venv /opt/venv \
     && install -D -m 0755 "$1" /opt/prisma/query-engine
 
 # Same base as the build stage (the venv is not relocatable across Pythons).
-FROM python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be570439e3b39
+FROM python:3.11-slim-bookworm@sha256:e71b1f7571b52420579dcbbc36b618151cb8658e6ad85a479ee247d1a784969f
 
 ARG VERSION
 LABEL org.opencontainers.image.description="BerriAI/litellm-pgvector (OpenAI-compatible vector store API on PGVector), release ${VERSION}"
